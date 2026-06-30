@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emmanuel Sales</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+}
+
+/* HEADER */
+header {
+    background: lightblue;
+    color: darkred;
+    text-align: center;
+    padding: 20px;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    padding: 15px;
+}
+
+/* CARD = 3:4 SHAPE */
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+
+    aspect-ratio: 3 / 6;   /* 🔥 KEY */
+    display: flex;
+    flex-direction: column;
+
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: scale(1.02);
+}
+
+/* IMAGE SECTION */
+.image-container {
+    width: 100%;
+    height: 65%;           /* gives portrait images more space */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0f0f0;
+}
+
+.image-container img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;   /* 🔥 THIS keeps full image visible */
+}
+
+/* TEXT SECTION */
+.info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 30px;
+}
+
+.name {
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.price {
+    color: green;
+    font-weight: bold;
+    font-size: 16px;
+}
+.desc {
+    font-size: 11px;
+    color: #666;
+    margin-top: 4px;
+    margin-bottom: 4px;
+    line-height: 1.2;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Emmanuel Sales</h1>
+</header>
+
+<div class="grid" id="grid"></div>
+
+<script>
+
+/* ================================
+   🔥 EDIT PRODUCTS HERE
+================================ */
+const productData = [
+  { name: "Commerical Deep Fryer - Freidora Comercial Doble", price: 600, image: "product1.jpg", desc:"srtger" },
+
+  { name: "Double Burner Cart - Doble Quemador", price: 200, image: "product2.jpg", desc:"sdfgdf" },
+
+  { name: "Wok and Burner Cart - Comal y Quemador", price: 280, image: "product3.jpg", desc:"includes dedicated hose - viene con manguera" },
+
+  { name: "Commercial Gas Griddle with Steam Table - Plancha con Vaporeras", price: 950, image: "product4.jpg",desc:"includes dedicated hose - viene con manguera" },
+
+  { name: "Pastor/Shawarma Grill - Trompo y Plancha de Pastor", price: 850, image: "product5.jpg" },
+
+
+  { name: "Outdoor Double Fryer - Freidora Doble", price: 170, image: "product6.jpg" },
+
+  { name: "BBQ Charcoal Grill - Asador de Carbon ", price: 300, image: "product7.jpg" },
+
+  { name: "Single Gas Burner - Estufa De Un Quemador", price:30, image: "product8.jpg" },
+
+  { name: "High Pressure Stove - Estufa Alta Precion", price: 55, image: "product9.jpg",desc:"" },
+
+  { name: "Burner with Hose - Quemador con Manguera", price: 40, image: "product10.jpg" }, 
+
+  { name: "High Pressure Burner - Quemador Alta Precion", price: 55, image: "product11.jpg",desc:"" },
+];
+
+/* ================================ */
+
+const grid = document.getElementById("grid");
+
+productData.forEach(p => {
+    grid.innerHTML += `
+        <div class="card">
+
+            <div class="image-container">
+                <img src="images/${p.image}" alt="${p.name}">
+            </div>
+
+            <div class="info">
+                <div>
+                    <div class="name">${p.name}</div>
+                    <div class="price">$${p.price.toFixed(2)}</div>
+                    <div class="desc">${p.desc}</div>
+                </div>
+
+            
+            </div>
+
+        </div>
+    `;
+});
+
+</script>
+
+</body>
+</html>
